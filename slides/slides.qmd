@@ -221,6 +221,32 @@ Putting this code in `app.py` ensures the dictionary exists before either page n
 
 
 
+
+## New page
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+<br><br>
+
+We'll also be creating a new page `results.py` in a moment, which we will want to add to `st.navigation()`.
+
+:::
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="13"}
+{{< include code/page_app/app.py >}}
+```
+
+:::
+
+::::
+
+
+
+
 ## Run and save the results
 
 :::: {.columns}
