@@ -56,3 +56,9 @@ To view the app:
 ```
 streamlit run app/app.py
 ```
+
+<br>
+
+## Solutions
+
+Solutions for the exercises are on Dropbox (`Planet_HSMA/HSMA_7/solutions/2H_streamlit_solutions`). After the session, these should be uploaded to this GitHub repository.
