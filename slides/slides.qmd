@@ -779,7 +779,7 @@ We then use a `with` block to add content to each tab.
 
 ::: {.column width="60%"}
 
-```{.python code-line-numbers="11-15"}
+```{.python code-line-numbers="7-15"}
 {{< include code/page_results/tabs.py >}}
 ```
 
