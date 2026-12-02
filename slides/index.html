@@ -2096,6 +2096,41 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a aria-label="1"></a><span class="ex">python</span> <span class="at">-m</span> http.server 8000</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then open <code>http://localhost:8000</code> in your browser. This lets us test the app on our own computer.</p>
 <p>To share it with others through a web address, we need to host its files online. GitHub Pages can host <code>index.html</code> and the other files our app needs. When someone visits the website, their browser downloads these files and runs the app using stlite.</p>
+</section>
+<section id="when-a-package-wont-install" class="slide level2">
+<h2>When a package won’t install</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><br></p>
+<p>If a package can’t be installed, the app will fail to load and the browser console will show an error like:</p>
+<pre><code>ValueError: Can't find a pure Python 3 wheel for: 'plotly&lt;7.0.0,&gt;=5.12.0'</code></pre>
+<p><br></p>
+<p>This comes from <strong>micropip</strong>, the tool stlite uses to install packages in the browser.</p>
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<p><strong>What is a wheel?</strong></p>
+<p>A wheel (<code>.whl</code>) is a ready-built package file. Unlike a regular computer, the browser can’t compile code during installation, so it needs a wheel it can use as it is.</p>
+</div>
+<p><br></p>
+<div class="fragment">
+<p>micropip can install:</p>
+<ul>
+<li><strong>Pure Python wheels</strong> (<code>py3-none-any</code>) - no compiled code, so they work anywhere.</li>
+<li><strong>Pyodide-built wheels</strong> - compiled for WebAssembly by the Pyodide team (e.g., numpy, pandas).</li>
+</ul>
+</div>
+</div></div>
+</section>
+<section id="how-to-fix-it" class="slide level2">
+<h2>How to fix it</h2>
+<ol type="1">
+<li><strong>Pin the troublesome package</strong> in <code>&lt;app-requirements&gt;</code>, e.g., <code>plotly==6.3.0</code>.</li>
+<li><strong>Try an older version</strong> of your main package, in case a newer release added a dependency that doesn’t work in the browser.</li>
+<li><strong>Change the order</strong> so pinned dependencies are listed before the package that needs them.</li>
+<li><strong>Change stlite version.</strong> Each release uses a different Pyodide, with different bundled packages.</li>
+<li><strong>Last resort:</strong> install with <code>micropip.install("package", deps=False)</code> and list the dependencies yourself.</li>
+</ol>
+<p>Test locally with <code>python -m http.server 8000</code> before pushing to GitHub Pages, and remember browsers may cache the old version of your app.</p>
 </section></section>
 <section>
 <section id="hosting-an-stlite-app-on-github-pages" class="title-slide slide level1 center">
@@ -2150,31 +2185,31 @@
 <p>These instructions assume your app files are in the repository root (the top-level folder).</p>
 <p>This is why we selected <code>/ (root)</code> when setting up GitHub Pages.</p>
 <p>For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb44-1"><a aria-label="1"></a>your-repository/</span>
-<span id="cb44-2"><a aria-label="2"></a>├── index.html</span>
-<span id="cb44-3"><a aria-label="3"></a>├── app.py</span>
-<span id="cb44-4"><a aria-label="4"></a>├── home.py</span>
-<span id="cb44-5"><a aria-label="5"></a>├── model.py</span>
-<span id="cb44-6"><a aria-label="6"></a>├── simulation.py</span>
-<span id="cb44-7"><a aria-label="7"></a>├── results.py</span>
-<span id="cb44-8"><a aria-label="8"></a>└── images/</span>
-<span id="cb44-9"><a aria-label="9"></a>    └── logo.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb45-1"><a aria-label="1"></a>your-repository/</span>
+<span id="cb45-2"><a aria-label="2"></a>├── index.html</span>
+<span id="cb45-3"><a aria-label="3"></a>├── app.py</span>
+<span id="cb45-4"><a aria-label="4"></a>├── home.py</span>
+<span id="cb45-5"><a aria-label="5"></a>├── model.py</span>
+<span id="cb45-6"><a aria-label="6"></a>├── simulation.py</span>
+<span id="cb45-7"><a aria-label="7"></a>├── results.py</span>
+<span id="cb45-8"><a aria-label="8"></a>└── images/</span>
+<span id="cb45-9"><a aria-label="9"></a>    └── logo.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="file-locations-1" class="slide level2">
 <h2>File locations</h2>
 <p>You can also organise your app files into subfolders.</p>
 <p>If <code>index.html</code> stays in the root, the GitHub Pages settings stay the same. Just update the paths in <code>index.html</code> to match your file locations.</p>
 <p>For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45" data-code-line-numbers="3-10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb45-1"><a aria-label="1"></a>your-repository/</span>
-<span id="cb45-2"><a aria-label="2"></a>├── index.html</span>
-<span id="cb45-3"><a aria-label="3"></a>└── app/</span>
-<span id="cb45-4"><a aria-label="4"></a>    ├── app.py</span>
-<span id="cb45-5"><a aria-label="5"></a>    ├── home.py</span>
-<span id="cb45-6"><a aria-label="6"></a>    ├── model.py</span>
-<span id="cb45-7"><a aria-label="7"></a>    ├── simulation.py</span>
-<span id="cb45-8"><a aria-label="8"></a>    ├── results.py</span>
-<span id="cb45-9"><a aria-label="9"></a>    └── images/</span>
-<span id="cb45-10"><a aria-label="10"></a>        └── logo.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-code-line-numbers="3-10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb46-1"><a aria-label="1"></a>your-repository/</span>
+<span id="cb46-2"><a aria-label="2"></a>├── index.html</span>
+<span id="cb46-3"><a aria-label="3"></a>└── app/</span>
+<span id="cb46-4"><a aria-label="4"></a>    ├── app.py</span>
+<span id="cb46-5"><a aria-label="5"></a>    ├── home.py</span>
+<span id="cb46-6"><a aria-label="6"></a>    ├── model.py</span>
+<span id="cb46-7"><a aria-label="7"></a>    ├── simulation.py</span>
+<span id="cb46-8"><a aria-label="8"></a>    ├── results.py</span>
+<span id="cb46-9"><a aria-label="9"></a>    └── images/</span>
+<span id="cb46-10"><a aria-label="10"></a>        └── logo.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="file-locations-2" class="slide level2">
 <h2>File locations</h2>
@@ -2271,12 +2306,12 @@
 <p><code>page_icon</code>: The favicon, which is a small icon beside the browser tab’s title. Use an image, emoji or Material Symbols icon.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-code-line-numbers="3-6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb46-2"><a aria-label="2"></a></span>
-<span id="cb46-3"><a aria-label="3"></a>st.set_page_config(</span>
-<span id="cb46-4"><a aria-label="4"></a>    page_title<span class="op">=</span><span class="st">"Nurse simulation"</span>,</span>
-<span id="cb46-5"><a aria-label="5"></a>    page_icon<span class="op">=</span><span class="st">"🏥"</span>,</span>
-<span id="cb46-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-code-line-numbers="3-6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb47-2"><a aria-label="2"></a></span>
+<span id="cb47-3"><a aria-label="3"></a>st.set_page_config(</span>
+<span id="cb47-4"><a aria-label="4"></a>    page_title<span class="op">=</span><span class="st">"Nurse simulation"</span>,</span>
+<span id="cb47-5"><a aria-label="5"></a>    page_icon<span class="op">=</span><span class="st">"🏥"</span>,</span>
+<span id="cb47-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
 <p><img data-src="images/set_page_config_tab.png"></p>
 </div></div>
@@ -2287,16 +2322,16 @@
 <p>This is what an app looks like with <code>layout="centered"</code>.</p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-code-line-numbers="3-5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb47-2"><a aria-label="2"></a></span>
-<span id="cb47-3"><a aria-label="3"></a>st.set_page_config(</span>
-<span id="cb47-4"><a aria-label="4"></a>    layout<span class="op">=</span><span class="st">"centered"</span></span>
-<span id="cb47-5"><a aria-label="5"></a>)</span>
-<span id="cb47-6"><a aria-label="6"></a></span>
-<span id="cb47-7"><a aria-label="7"></a><span class="cf">with</span> st.sidebar:</span>
-<span id="cb47-8"><a aria-label="8"></a>    st.title(<span class="st">"Layout demo"</span>)</span>
-<span id="cb47-9"><a aria-label="9"></a></span>
-<span id="cb47-10"><a aria-label="10"></a>st.image(<span class="st">"backtothefuture.png"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48" data-code-line-numbers="3-5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb48-2"><a aria-label="2"></a></span>
+<span id="cb48-3"><a aria-label="3"></a>st.set_page_config(</span>
+<span id="cb48-4"><a aria-label="4"></a>    layout<span class="op">=</span><span class="st">"centered"</span></span>
+<span id="cb48-5"><a aria-label="5"></a>)</span>
+<span id="cb48-6"><a aria-label="6"></a></span>
+<span id="cb48-7"><a aria-label="7"></a><span class="cf">with</span> st.sidebar:</span>
+<span id="cb48-8"><a aria-label="8"></a>    st.title(<span class="st">"Layout demo"</span>)</span>
+<span id="cb48-9"><a aria-label="9"></a></span>
+<span id="cb48-10"><a aria-label="10"></a>st.image(<span class="st">"backtothefuture.png"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:60%;">
 <p><img data-src="images/layout_centered.png"></p>
 </div></div>
@@ -2307,16 +2342,16 @@
 <p>This is what an app looks like with <code>layout="wide"</code>.</p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48" data-code-line-numbers="3-5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb48-2"><a aria-label="2"></a></span>
-<span id="cb48-3"><a aria-label="3"></a>st.set_page_config(</span>
-<span id="cb48-4"><a aria-label="4"></a>    layout<span class="op">=</span><span class="st">"wide"</span></span>
-<span id="cb48-5"><a aria-label="5"></a>)</span>
-<span id="cb48-6"><a aria-label="6"></a></span>
-<span id="cb48-7"><a aria-label="7"></a><span class="cf">with</span> st.sidebar:</span>
-<span id="cb48-8"><a aria-label="8"></a>    st.title(<span class="st">"Layout demo"</span>)</span>
-<span id="cb48-9"><a aria-label="9"></a></span>
-<span id="cb48-10"><a aria-label="10"></a>st.image(<span class="st">"backtothefuture.png"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49" data-code-line-numbers="3-5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb49-2"><a aria-label="2"></a></span>
+<span id="cb49-3"><a aria-label="3"></a>st.set_page_config(</span>
+<span id="cb49-4"><a aria-label="4"></a>    layout<span class="op">=</span><span class="st">"wide"</span></span>
+<span id="cb49-5"><a aria-label="5"></a>)</span>
+<span id="cb49-6"><a aria-label="6"></a></span>
+<span id="cb49-7"><a aria-label="7"></a><span class="cf">with</span> st.sidebar:</span>
+<span id="cb49-8"><a aria-label="8"></a>    st.title(<span class="st">"Layout demo"</span>)</span>
+<span id="cb49-9"><a aria-label="9"></a></span>
+<span id="cb49-10"><a aria-label="10"></a>st.image(<span class="st">"backtothefuture.png"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:60%;">
 <p><img data-src="images/layout_wide.png"></p>
 </div></div>
@@ -2326,14 +2361,14 @@
 <p>This command creates a logo in the app. You can provide a path to an image, or an emoji or material symbols icon. For example:</p>
 <div class="columns">
 <div class="column" style="width:40%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49" data-code-line-numbers="3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb49-2"><a aria-label="2"></a></span>
-<span id="cb49-3"><a aria-label="3"></a>st.logo(<span class="st">"nihr_logo.png"</span>)</span>
-<span id="cb49-4"><a aria-label="4"></a></span>
-<span id="cb49-5"><a aria-label="5"></a><span class="cf">with</span> st.sidebar:</span>
-<span id="cb49-6"><a aria-label="6"></a>    st.title(<span class="st">"Logo demo"</span>)</span>
-<span id="cb49-7"><a aria-label="7"></a></span>
-<span id="cb49-8"><a aria-label="8"></a>st.write(<span class="st">"This app has a logo in the sidebar"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-code-line-numbers="3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb50-2"><a aria-label="2"></a></span>
+<span id="cb50-3"><a aria-label="3"></a>st.logo(<span class="st">"nihr_logo.png"</span>)</span>
+<span id="cb50-4"><a aria-label="4"></a></span>
+<span id="cb50-5"><a aria-label="5"></a><span class="cf">with</span> st.sidebar:</span>
+<span id="cb50-6"><a aria-label="6"></a>    st.title(<span class="st">"Logo demo"</span>)</span>
+<span id="cb50-7"><a aria-label="7"></a></span>
+<span id="cb50-8"><a aria-label="8"></a>st.write(<span class="st">"This app has a logo in the sidebar"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:60%;">
 <p><img data-src="images/logo.png"></p>
 </div></div>
@@ -2345,16 +2380,16 @@
 <div class="columns">
 <div class="column" style="width:40%;">
 <p><br></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-code-line-numbers="8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb50-2"><a aria-label="2"></a></span>
-<span id="cb50-3"><a aria-label="3"></a>pg <span class="op">=</span> st.navigation(</span>
-<span id="cb50-4"><a aria-label="4"></a>    pages<span class="op">=</span>[</span>
-<span id="cb50-5"><a aria-label="5"></a>        st.Page(<span class="st">"page1.py"</span>),</span>
-<span id="cb50-6"><a aria-label="6"></a>        st.Page(<span class="st">"page2.py"</span>),</span>
-<span id="cb50-7"><a aria-label="7"></a>    ],</span>
-<span id="cb50-8"><a aria-label="8"></a>    position<span class="op">=</span><span class="st">"top"</span>,</span>
-<span id="cb50-9"><a aria-label="9"></a>)</span>
-<span id="cb50-10"><a aria-label="10"></a>pg.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51" data-code-line-numbers="8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb51-2"><a aria-label="2"></a></span>
+<span id="cb51-3"><a aria-label="3"></a>pg <span class="op">=</span> st.navigation(</span>
+<span id="cb51-4"><a aria-label="4"></a>    pages<span class="op">=</span>[</span>
+<span id="cb51-5"><a aria-label="5"></a>        st.Page(<span class="st">"page1.py"</span>),</span>
+<span id="cb51-6"><a aria-label="6"></a>        st.Page(<span class="st">"page2.py"</span>),</span>
+<span id="cb51-7"><a aria-label="7"></a>    ],</span>
+<span id="cb51-8"><a aria-label="8"></a>    position<span class="op">=</span><span class="st">"top"</span>,</span>
+<span id="cb51-9"><a aria-label="9"></a>)</span>
+<span id="cb51-10"><a aria-label="10"></a>pg.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:60%;">
 <p><img data-src="images/navbar.png"></p>
 </div></div>
@@ -2362,10 +2397,10 @@
 <section id="config.toml" class="slide level2">
 <h2><code>config.toml</code></h2>
 <p>Create a <code>.streamlit</code> folder in your project folder, then add a <code>config.toml</code> file:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb51-1"><a aria-label="1"></a>your-app/</span>
-<span id="cb51-2"><a aria-label="2"></a>├── app.py</span>
-<span id="cb51-3"><a aria-label="3"></a>└── .streamlit/</span>
-<span id="cb51-4"><a aria-label="4"></a>    └── config.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb52-1"><a aria-label="1"></a>your-app/</span>
+<span id="cb52-2"><a aria-label="2"></a>├── app.py</span>
+<span id="cb52-3"><a aria-label="3"></a>└── .streamlit/</span>
+<span id="cb52-4"><a aria-label="4"></a>    └── config.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This is a configuration file. It can control things like logging, error messages, and caching.</p>
 <p>We’ll focus now on using it to customise the app’s theme.</p>
 </section>
@@ -2373,27 +2408,27 @@
 <h2><code>config.toml</code> theme</h2>
 <div class="columns">
 <div class="column" style="width:60%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb52-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
-<span id="cb52-2"><a aria-label="2"></a></span>
-<span id="cb52-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
-<span id="cb52-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
-<span id="cb52-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
-<span id="cb52-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"light"</span></span>
-<span id="cb52-7"><a aria-label="7"></a></span>
-<span id="cb52-8"><a aria-label="8"></a><span class="co"># Primary accent colour for interactive elements</span></span>
-<span id="cb52-9"><a aria-label="9"></a><span class="dt">primaryColor</span> <span class="op">=</span> <span class="st">"#2563EB"</span></span>
-<span id="cb52-10"><a aria-label="10"></a></span>
-<span id="cb52-11"><a aria-label="11"></a><span class="co">#  Background colour for the main content area</span></span>
-<span id="cb52-12"><a aria-label="12"></a><span class="dt">backgroundColor</span> <span class="op">=</span> <span class="st">"#FFFCF5"</span></span>
-<span id="cb52-13"><a aria-label="13"></a></span>
-<span id="cb52-14"><a aria-label="14"></a><span class="co"># Secondary background colour, used for widgets and the sidebar</span></span>
-<span id="cb52-15"><a aria-label="15"></a><span class="dt">secondaryBackgroundColor</span> <span class="op">=</span> <span class="st">"#DEEAF6"</span></span>
-<span id="cb52-16"><a aria-label="16"></a></span>
-<span id="cb52-17"><a aria-label="17"></a><span class="co"># Default text colour</span></span>
-<span id="cb52-18"><a aria-label="18"></a><span class="dt">textColor</span> <span class="op">=</span> <span class="st">"#172B4D"</span></span>
-<span id="cb52-19"><a aria-label="19"></a></span>
-<span id="cb52-20"><a aria-label="20"></a><span class="co"># Default font, excluding code</span></span>
-<span id="cb52-21"><a aria-label="21"></a><span class="dt">font</span> <span class="op">=</span> <span class="st">"sans-serif"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb53-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
+<span id="cb53-2"><a aria-label="2"></a></span>
+<span id="cb53-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
+<span id="cb53-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
+<span id="cb53-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
+<span id="cb53-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"light"</span></span>
+<span id="cb53-7"><a aria-label="7"></a></span>
+<span id="cb53-8"><a aria-label="8"></a><span class="co"># Primary accent colour for interactive elements</span></span>
+<span id="cb53-9"><a aria-label="9"></a><span class="dt">primaryColor</span> <span class="op">=</span> <span class="st">"#2563EB"</span></span>
+<span id="cb53-10"><a aria-label="10"></a></span>
+<span id="cb53-11"><a aria-label="11"></a><span class="co">#  Background colour for the main content area</span></span>
+<span id="cb53-12"><a aria-label="12"></a><span class="dt">backgroundColor</span> <span class="op">=</span> <span class="st">"#FFFCF5"</span></span>
+<span id="cb53-13"><a aria-label="13"></a></span>
+<span id="cb53-14"><a aria-label="14"></a><span class="co"># Secondary background colour, used for widgets and the sidebar</span></span>
+<span id="cb53-15"><a aria-label="15"></a><span class="dt">secondaryBackgroundColor</span> <span class="op">=</span> <span class="st">"#DEEAF6"</span></span>
+<span id="cb53-16"><a aria-label="16"></a></span>
+<span id="cb53-17"><a aria-label="17"></a><span class="co"># Default text colour</span></span>
+<span id="cb53-18"><a aria-label="18"></a><span class="dt">textColor</span> <span class="op">=</span> <span class="st">"#172B4D"</span></span>
+<span id="cb53-19"><a aria-label="19"></a></span>
+<span id="cb53-20"><a aria-label="20"></a><span class="co"># Default font, excluding code</span></span>
+<span id="cb53-21"><a aria-label="21"></a><span class="dt">font</span> <span class="op">=</span> <span class="st">"sans-serif"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:40%;">
 <p>Define your theme settings under <code>[theme]</code>. There are lots of options - we have included a few of the main ones here.</p>
 <p>Use <code>[theme.sidebar]</code> to override settings specifically for the sidebar.</p>
@@ -2405,12 +2440,12 @@
 <p>This is what the default light theme looks like.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb53-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
-<span id="cb53-2"><a aria-label="2"></a></span>
-<span id="cb53-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
-<span id="cb53-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
-<span id="cb53-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
-<span id="cb53-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"light"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb54-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
+<span id="cb54-2"><a aria-label="2"></a></span>
+<span id="cb54-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
+<span id="cb54-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
+<span id="cb54-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
+<span id="cb54-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"light"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:55%;">
 <p><img data-src="images/theme_light.png"></p>
 </div></div>
@@ -2420,12 +2455,12 @@
 <p>This is what the default dark theme looks like.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb54-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
-<span id="cb54-2"><a aria-label="2"></a></span>
-<span id="cb54-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
-<span id="cb54-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
-<span id="cb54-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
-<span id="cb54-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"dark"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb55-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
+<span id="cb55-2"><a aria-label="2"></a></span>
+<span id="cb55-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
+<span id="cb55-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
+<span id="cb55-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
+<span id="cb55-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"dark"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:55%;">
 <p><img data-src="images/theme_dark.png"></p>
 </div></div>
@@ -2435,27 +2470,27 @@
 <p>This is an example of a custom theme.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb55-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
-<span id="cb55-2"><a aria-label="2"></a></span>
-<span id="cb55-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
-<span id="cb55-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
-<span id="cb55-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
-<span id="cb55-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"light"</span></span>
-<span id="cb55-7"><a aria-label="7"></a></span>
-<span id="cb55-8"><a aria-label="8"></a><span class="co"># Primary accent colour for interactive elements</span></span>
-<span id="cb55-9"><a aria-label="9"></a><span class="dt">primaryColor</span> <span class="op">=</span> <span class="st">"#2563EB"</span></span>
-<span id="cb55-10"><a aria-label="10"></a></span>
-<span id="cb55-11"><a aria-label="11"></a><span class="co">#  Background colour for the main content area</span></span>
-<span id="cb55-12"><a aria-label="12"></a><span class="dt">backgroundColor</span> <span class="op">=</span> <span class="st">"#FFFCF5"</span></span>
-<span id="cb55-13"><a aria-label="13"></a></span>
-<span id="cb55-14"><a aria-label="14"></a><span class="co"># Secondary background colour, used for widgets and the sidebar</span></span>
-<span id="cb55-15"><a aria-label="15"></a><span class="dt">secondaryBackgroundColor</span> <span class="op">=</span> <span class="st">"#DEEAF6"</span></span>
-<span id="cb55-16"><a aria-label="16"></a></span>
-<span id="cb55-17"><a aria-label="17"></a><span class="co"># Default text colour</span></span>
-<span id="cb55-18"><a aria-label="18"></a><span class="dt">textColor</span> <span class="op">=</span> <span class="st">"#172B4D"</span></span>
-<span id="cb55-19"><a aria-label="19"></a></span>
-<span id="cb55-20"><a aria-label="20"></a><span class="co"># Default font, excluding code</span></span>
-<span id="cb55-21"><a aria-label="21"></a><span class="dt">font</span> <span class="op">=</span> <span class="st">"sans-serif"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode numberSource toml number-lines code-with-copy"><code class="sourceCode toml"><span id="cb56-1"><a aria-label="1"></a><span class="kw">[theme]</span></span>
+<span id="cb56-2"><a aria-label="2"></a></span>
+<span id="cb56-3"><a aria-label="3"></a><span class="co"># Theme that your custom theme inherits from</span></span>
+<span id="cb56-4"><a aria-label="4"></a><span class="co"># Can be Streamlit's default light or dark theme</span></span>
+<span id="cb56-5"><a aria-label="5"></a><span class="co"># Or a local file path or URL to a custom theme.toml file</span></span>
+<span id="cb56-6"><a aria-label="6"></a><span class="dt">base</span> <span class="op">=</span> <span class="st">"light"</span></span>
+<span id="cb56-7"><a aria-label="7"></a></span>
+<span id="cb56-8"><a aria-label="8"></a><span class="co"># Primary accent colour for interactive elements</span></span>
+<span id="cb56-9"><a aria-label="9"></a><span class="dt">primaryColor</span> <span class="op">=</span> <span class="st">"#2563EB"</span></span>
+<span id="cb56-10"><a aria-label="10"></a></span>
+<span id="cb56-11"><a aria-label="11"></a><span class="co">#  Background colour for the main content area</span></span>
+<span id="cb56-12"><a aria-label="12"></a><span class="dt">backgroundColor</span> <span class="op">=</span> <span class="st">"#FFFCF5"</span></span>
+<span id="cb56-13"><a aria-label="13"></a></span>
+<span id="cb56-14"><a aria-label="14"></a><span class="co"># Secondary background colour, used for widgets and the sidebar</span></span>
+<span id="cb56-15"><a aria-label="15"></a><span class="dt">secondaryBackgroundColor</span> <span class="op">=</span> <span class="st">"#DEEAF6"</span></span>
+<span id="cb56-16"><a aria-label="16"></a></span>
+<span id="cb56-17"><a aria-label="17"></a><span class="co"># Default text colour</span></span>
+<span id="cb56-18"><a aria-label="18"></a><span class="dt">textColor</span> <span class="op">=</span> <span class="st">"#172B4D"</span></span>
+<span id="cb56-19"><a aria-label="19"></a></span>
+<span id="cb56-20"><a aria-label="20"></a><span class="co"># Default font, excluding code</span></span>
+<span id="cb56-21"><a aria-label="21"></a><span class="dt">font</span> <span class="op">=</span> <span class="st">"sans-serif"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:55%;">
 <p><img data-src="images/theme_custom.png"></p>
 </div></div>
@@ -2465,10 +2500,10 @@
 <p>For additional customisation, we can use CSS (Cascading Style Sheets). CSS is a language that controls how web content look.</p>
 <p>Use config.toml for the overall theme, and Streamlit’s built-in options wherever possible. CSS is useful for more specific styling that these options don’t support.</p>
 <p>We can write these styles in a <code>.css</code> file and load them into our app using <code>st.html()</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb56-2"><a aria-label="2"></a></span>
-<span id="cb56-3"><a aria-label="3"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"style.css"</span>) <span class="im">as</span> css:</span>
-<span id="cb56-4"><a aria-label="4"></a>    st.html(<span class="ss">f"&lt;style&gt;</span><span class="sc">{</span>css<span class="sc">.</span>read()<span class="sc">}</span><span class="ss">&lt;/style&gt;"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb57-2"><a aria-label="2"></a></span>
+<span id="cb57-3"><a aria-label="3"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"style.css"</span>) <span class="im">as</span> css:</span>
+<span id="cb57-4"><a aria-label="4"></a>    st.html(<span class="ss">f"&lt;style&gt;</span><span class="sc">{</span>css<span class="sc">.</span>read()<span class="sc">}</span><span class="ss">&lt;/style&gt;"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Streamlit has introduced lots of new features over the last few years. You may find older tutorial using CSS, but those features are now supported directly by Streamlit, so it’s always worth checking the current documentaiton.</p>
 </section></section>
 <section>
@@ -2479,7 +2514,7 @@
 <section id="exercise-2-1" class="slide level2">
 <h2>Exercise 2</h2>
 <div class="columns">
-<div class="column" style="width:55%;">
+<div class="column" style="width:50%;">
 <p><br></p>
 <p><strong>(1)</strong> Deploy your app using stlite and GitHub pages.</p>
 <p><strong>(2)</strong> Customise your app. You could try:</p>
@@ -2492,7 +2527,7 @@
 <p><strong>Remember:</strong> If you add new files, they will also need to be added to <code>index.html</code>.</p>
 </div><div class="column" style="width:5%;">
 
-</div><div class="column" style="width:40%;">
+</div><div class="column" style="width:45%;">
 <div style="display: flex; justify-content: flex-end;">
 <div class="value-box vb-icon-left bg-blue" style="--vb-width:350px; --vb-min-height:0; --vb-padding:0.4rem 1rem; "><i class="icon fa-solid fa-clock" style="font-size:2em; "></i><div class="vb-content" style=""><div class="details" style="">
 <p>?? minutes + ?? minute break</p>
@@ -2507,6 +2542,19 @@
 <li>Test your deployed app on a phone or narrow browser window - could you improve the layout?</li>
 </ul>
 </blockquote>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>If you add <code>vidigi</code> to <code>&lt;app-requirements&gt;</code> and the app fails to load, check the console for a “pure Python wheel” error. Try pinning plotly (e.g., to 6.3.0) and listing it before vidigi</p>
+</div>
+</div>
+</div>
 </div>
 </div></div>
 </section></section>
@@ -2529,21 +2577,21 @@
 <div class="column" style="width:60%;">
 <p>Display a key value (<code>value</code>) with an optional indicator of change (<code>delta</code>).</p>
 <p>By default, positive changes are green and negative changes are red, but this can be inverted or set manually.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb57-2"><a aria-label="2"></a></span>
-<span id="cb57-3"><a aria-label="3"></a>st.metric(</span>
-<span id="cb57-4"><a aria-label="4"></a>    label<span class="op">=</span><span class="st">"Average daily referrals"</span>,</span>
-<span id="cb57-5"><a aria-label="5"></a>    value<span class="op">=</span><span class="dv">120</span>,</span>
-<span id="cb57-6"><a aria-label="6"></a>    delta<span class="op">=</span><span class="st">"10 vs last year"</span>,</span>
-<span id="cb57-7"><a aria-label="7"></a>    delta_color<span class="op">=</span><span class="st">"red"</span></span>
-<span id="cb57-8"><a aria-label="8"></a>)</span>
-<span id="cb57-9"><a aria-label="9"></a></span>
-<span id="cb57-10"><a aria-label="10"></a>st.metric(</span>
-<span id="cb57-11"><a aria-label="11"></a>    label<span class="op">=</span><span class="st">"Staffed beds"</span>,</span>
-<span id="cb57-12"><a aria-label="12"></a>    value<span class="op">=</span><span class="dv">32</span>,</span>
-<span id="cb57-13"><a aria-label="13"></a>    delta<span class="op">=</span><span class="st">"4 vs last year"</span>,</span>
-<span id="cb57-14"><a aria-label="14"></a>    delta_color<span class="op">=</span><span class="st">"green"</span>,</span>
-<span id="cb57-15"><a aria-label="15"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb58-2"><a aria-label="2"></a></span>
+<span id="cb58-3"><a aria-label="3"></a>st.metric(</span>
+<span id="cb58-4"><a aria-label="4"></a>    label<span class="op">=</span><span class="st">"Average daily referrals"</span>,</span>
+<span id="cb58-5"><a aria-label="5"></a>    value<span class="op">=</span><span class="dv">120</span>,</span>
+<span id="cb58-6"><a aria-label="6"></a>    delta<span class="op">=</span><span class="st">"10 vs last year"</span>,</span>
+<span id="cb58-7"><a aria-label="7"></a>    delta_color<span class="op">=</span><span class="st">"red"</span></span>
+<span id="cb58-8"><a aria-label="8"></a>)</span>
+<span id="cb58-9"><a aria-label="9"></a></span>
+<span id="cb58-10"><a aria-label="10"></a>st.metric(</span>
+<span id="cb58-11"><a aria-label="11"></a>    label<span class="op">=</span><span class="st">"Staffed beds"</span>,</span>
+<span id="cb58-12"><a aria-label="12"></a>    value<span class="op">=</span><span class="dv">32</span>,</span>
+<span id="cb58-13"><a aria-label="13"></a>    delta<span class="op">=</span><span class="st">"4 vs last year"</span>,</span>
+<span id="cb58-14"><a aria-label="14"></a>    delta_color<span class="op">=</span><span class="st">"green"</span>,</span>
+<span id="cb58-15"><a aria-label="15"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:40%;">
 <p><img data-src="images/metric.png"></p>
 </div></div>
@@ -2553,23 +2601,23 @@
 <div class="columns">
 <div class="column" style="width:60%;">
 <p><code>st.grid()</code> is a responsive container that works well for displaying metrics side by side. Elements reflow into fewer columns when less width is available, so the layout can adapt to different screen sizes.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58" data-code-line-numbers="3,5,12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb58-2"><a aria-label="2"></a></span>
-<span id="cb58-3"><a aria-label="3"></a>grid <span class="op">=</span> st.grid()</span>
-<span id="cb58-4"><a aria-label="4"></a></span>
-<span id="cb58-5"><a aria-label="5"></a>grid.metric(</span>
-<span id="cb58-6"><a aria-label="6"></a>    label<span class="op">=</span><span class="st">"Average daily referrals"</span>,</span>
-<span id="cb58-7"><a aria-label="7"></a>    value<span class="op">=</span><span class="dv">120</span>,</span>
-<span id="cb58-8"><a aria-label="8"></a>    delta<span class="op">=</span><span class="st">"10 vs last year"</span>,</span>
-<span id="cb58-9"><a aria-label="9"></a>    delta_color<span class="op">=</span><span class="st">"red"</span></span>
-<span id="cb58-10"><a aria-label="10"></a>)</span>
-<span id="cb58-11"><a aria-label="11"></a></span>
-<span id="cb58-12"><a aria-label="12"></a>grid.metric(</span>
-<span id="cb58-13"><a aria-label="13"></a>    label<span class="op">=</span><span class="st">"Staffed beds"</span>,</span>
-<span id="cb58-14"><a aria-label="14"></a>    value<span class="op">=</span><span class="dv">32</span>,</span>
-<span id="cb58-15"><a aria-label="15"></a>    delta<span class="op">=</span><span class="st">"4 vs last year"</span>,</span>
-<span id="cb58-16"><a aria-label="16"></a>    delta_color<span class="op">=</span><span class="st">"green"</span>,</span>
-<span id="cb58-17"><a aria-label="17"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59" data-code-line-numbers="3,5,12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb59-2"><a aria-label="2"></a></span>
+<span id="cb59-3"><a aria-label="3"></a>grid <span class="op">=</span> st.grid()</span>
+<span id="cb59-4"><a aria-label="4"></a></span>
+<span id="cb59-5"><a aria-label="5"></a>grid.metric(</span>
+<span id="cb59-6"><a aria-label="6"></a>    label<span class="op">=</span><span class="st">"Average daily referrals"</span>,</span>
+<span id="cb59-7"><a aria-label="7"></a>    value<span class="op">=</span><span class="dv">120</span>,</span>
+<span id="cb59-8"><a aria-label="8"></a>    delta<span class="op">=</span><span class="st">"10 vs last year"</span>,</span>
+<span id="cb59-9"><a aria-label="9"></a>    delta_color<span class="op">=</span><span class="st">"red"</span></span>
+<span id="cb59-10"><a aria-label="10"></a>)</span>
+<span id="cb59-11"><a aria-label="11"></a></span>
+<span id="cb59-12"><a aria-label="12"></a>grid.metric(</span>
+<span id="cb59-13"><a aria-label="13"></a>    label<span class="op">=</span><span class="st">"Staffed beds"</span>,</span>
+<span id="cb59-14"><a aria-label="14"></a>    value<span class="op">=</span><span class="dv">32</span>,</span>
+<span id="cb59-15"><a aria-label="15"></a>    delta<span class="op">=</span><span class="st">"4 vs last year"</span>,</span>
+<span id="cb59-16"><a aria-label="16"></a>    delta_color<span class="op">=</span><span class="st">"green"</span>,</span>
+<span id="cb59-17"><a aria-label="17"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:40%;">
 <p><img data-src="images/grid.png"></p>
 </div></div>
@@ -2612,10 +2660,10 @@
 <p>This displays a short message in the app’s top-right corner which disappears after 4 seconds.</p>
 <div class="columns">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb59-2"><a aria-label="2"></a></span>
-<span id="cb59-3"><a aria-label="3"></a><span class="cf">if</span> st.button(<span class="st">"Show notification"</span>):</span>
-<span id="cb59-4"><a aria-label="4"></a>    st.toast(<span class="st">"Your simulation has finished!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb60-2"><a aria-label="2"></a></span>
+<span id="cb60-3"><a aria-label="3"></a><span class="cf">if</span> st.button(<span class="st">"Show notification"</span>):</span>
+<span id="cb60-4"><a aria-label="4"></a>    st.toast(<span class="st">"Your simulation has finished!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <iframe src="https://share.stlite.net/?embed=true#code=import%20streamlit%20as%20st%0A%0Aif%20st.button%28%22Show%20notification%22%29%3A%0A%20%20%20%20st.toast%28%22Your%20simulation%20has%20finished%21%22%29%0A
 " class="stlite"></iframe>
@@ -2626,18 +2674,18 @@
 <p>Popover creates a container that opens when clicked.</p>
 <div class="columns">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
-<span id="cb60-2"><a aria-label="2"></a></span>
-<span id="cb60-3"><a aria-label="3"></a><span class="cf">with</span> st.popover(<span class="st">"Open popover"</span>):</span>
-<span id="cb60-4"><a aria-label="4"></a>    st.write(<span class="st">"Hello!"</span>)</span>
-<span id="cb60-5"><a aria-label="5"></a></span>
-<span id="cb60-6"><a aria-label="6"></a>st.write(<span class="st">"""</span></span>
-<span id="cb60-7"><a aria-label="7"></a><span class="st">This is our demo app.</span></span>
-<span id="cb60-8"><a aria-label="8"></a></span>
-<span id="cb60-9"><a aria-label="9"></a><span class="st">We are demonstrating `st.popover`.</span></span>
-<span id="cb60-10"><a aria-label="10"></a></span>
-<span id="cb60-11"><a aria-label="11"></a><span class="st">It will appear over the top of this text when clicked.</span></span>
-<span id="cb60-12"><a aria-label="12"></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb61-2"><a aria-label="2"></a></span>
+<span id="cb61-3"><a aria-label="3"></a><span class="cf">with</span> st.popover(<span class="st">"Open popover"</span>):</span>
+<span id="cb61-4"><a aria-label="4"></a>    st.write(<span class="st">"Hello!"</span>)</span>
+<span id="cb61-5"><a aria-label="5"></a></span>
+<span id="cb61-6"><a aria-label="6"></a>st.write(<span class="st">"""</span></span>
+<span id="cb61-7"><a aria-label="7"></a><span class="st">This is our demo app.</span></span>
+<span id="cb61-8"><a aria-label="8"></a></span>
+<span id="cb61-9"><a aria-label="9"></a><span class="st">We are demonstrating `st.popover`.</span></span>
+<span id="cb61-10"><a aria-label="10"></a></span>
+<span id="cb61-11"><a aria-label="11"></a><span class="st">It will appear over the top of this text when clicked.</span></span>
+<span id="cb61-12"><a aria-label="12"></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <iframe src="https://share.stlite.net/?embed=true#code=import%20streamlit%20as%20st%0A%0Awith%20st.popover%28%22Open%20popover%22%29%3A%0A%20%20%20%20st.write%28%22Hello%21%22%29%0A%0Ast.write%28%22%22%22%0AThis%20is%20our%20demo%20app.%0A%0AWe%20are%20demonstrating%20%60st.popover%60.%0A%0AIt%20will%20appear%20over%20the%20top%20of%20this%20text%20when%20clicked.%0A%22%22%22%29%0A
 " class="stlite"></iframe>

@@ -427,6 +427,20 @@
     "text": "Try out the stlite app locally\nindex.html serves as the website’s starting page. To view the app locally, open a terminal in the folder containing index.html and run:\npython -m http.server 8000\nThen open http://localhost:8000 in your browser. This lets us test the app on our own computer.\nTo share it with others through a web address, we need to host its files online. GitHub Pages can host index.html and the other files our app needs. When someone visits the website, their browser downloads these files and runs the app using stlite."
   },
   {
+    "objectID": "slides/index.html#when-a-package-wont-install",
+    "href": "slides/index.html#when-a-package-wont-install",
+    "title": "",
+    "section": "When a package won’t install",
+    "text": "When a package won’t install\n\n\n\nIf a package can’t be installed, the app will fail to load and the browser console will show an error like:\nValueError: Can't find a pure Python 3 wheel for: 'plotly&lt;7.0.0,&gt;=5.12.0'\n\nThis comes from micropip, the tool stlite uses to install packages in the browser.\n\n\nWhat is a wheel?\nA wheel (.whl) is a ready-built package file. Unlike a regular computer, the browser can’t compile code during installation, so it needs a wheel it can use as it is.\n\n\n\nmicropip can install:\n\nPure Python wheels (py3-none-any) - no compiled code, so they work anywhere.\nPyodide-built wheels - compiled for WebAssembly by the Pyodide team (e.g., numpy, pandas)."
+  },
+  {
+    "objectID": "slides/index.html#how-to-fix-it",
+    "href": "slides/index.html#how-to-fix-it",
+    "title": "",
+    "section": "How to fix it",
+    "text": "How to fix it\n\nPin the troublesome package in &lt;app-requirements&gt;, e.g., plotly==6.3.0.\nTry an older version of your main package, in case a newer release added a dependency that doesn’t work in the browser.\nChange the order so pinned dependencies are listed before the package that needs them.\nChange stlite version. Each release uses a different Pyodide, with different bundled packages.\nLast resort: install with micropip.install(\"package\", deps=False) and list the dependencies yourself.\n\nTest locally with python -m http.server 8000 before pushing to GitHub Pages, and remember browsers may cache the old version of your app."
+  },
+  {
     "objectID": "slides/index.html#github-pages",
     "href": "slides/index.html#github-pages",
     "title": "",
@@ -592,7 +606,7 @@
     "href": "slides/index.html#exercise-2-1",
     "title": "",
     "section": "Exercise 2",
-    "text": "Exercise 2\n\n\n\n(1) Deploy your app using stlite and GitHub pages.\n(2) Customise your app. You could try:\n\nSetting st.set_page_config.\nAdding st.logo().\nMoving navigation menu to top of screen.\nAdding config.toml with a custom theme.\n\nRemember: If you add new files, they will also need to be added to index.html.\n\n\n\n\n\n?? minutes + ?? minute break\n\n\n\n\nExtensions\n\nUse CSS to customise an element beyond the options available in the theme settings.\nCreate both a light and a dark theme for your app.\nTest your deployed app on a phone or narrow browser window - could you improve the layout?"
+    "text": "Exercise 2\n\n\n\n(1) Deploy your app using stlite and GitHub pages.\n(2) Customise your app. You could try:\n\nSetting st.set_page_config.\nAdding st.logo().\nMoving navigation menu to top of screen.\nAdding config.toml with a custom theme.\n\nRemember: If you add new files, they will also need to be added to index.html.\n\n\n\n\n\n?? minutes + ?? minute break\n\n\n\n\nExtensions\n\nUse CSS to customise an element beyond the options available in the theme settings.\nCreate both a light and a dark theme for your app.\nTest your deployed app on a phone or narrow browser window - could you improve the layout?\n\n\n\n\n\n\n\n\nTip\n\n\nIf you add vidigi to &lt;app-requirements&gt; and the app fails to load, check the console for a “pure Python wheel” error. Try pinning plotly (e.g., to 6.3.0) and listing it before vidigi"
   },
   {
     "objectID": "slides/index.html#other-streamlit-features-1",
