@@ -98,6 +98,13 @@
     "text": "Keeping track of scenarios\nWe can also show a table of saved scenarios, so users can keep track of their runs.\nThis checks if scenarios is empty - and will only appear after the first scenario has been run.\nWe take the settings from each saved scenario and display them as a row in the table.\nA caption reminds users that these scenarios are saved for the current session only.\n\nif st.session_state.scenarios:\n    st.divider()\n    st.header(\"Saved scenarios\")\n\n    st.dataframe(\n        [scenario[\"settings\"] for scenario in st.session_state.scenarios.values()],\n        hide_index=True,\n    )\n    st.caption(\"Scenarios are saved for the current session only.\")"
   },
   {
+    "objectID": "slides/index.html#keeping-track-of-scenarios-1",
+    "href": "slides/index.html#keeping-track-of-scenarios-1",
+    "title": "",
+    "section": "Keeping track of scenarios",
+    "text": "Keeping track of scenarios\nMake sure this isn’t nested inside the run button!\nButtons in streamlit only return True on the re-run straight after they are clicked. If the table sites inside the if-button-clicked logic, it will disappear on the next re-run (e.g., when amending widgets).\n\nif st.session_state.scenarios:\n    st.divider()\n    st.header(\"Saved scenarios\")\n\n    st.dataframe(\n        [scenario[\"settings\"] for scenario in st.session_state.scenarios.values()],\n        hide_index=True,\n    )\n    st.caption(\"Scenarios are saved for the current session only.\")"
+  },
+  {
     "objectID": "slides/index.html#st.divider",
     "href": "slides/index.html#st.divider",
     "title": "",
