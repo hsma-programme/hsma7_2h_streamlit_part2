@@ -1719,7 +1719,7 @@
 <section id="exercise-1-1" class="slide level2">
 <h2>Exercise 1</h2>
 <div class="columns">
-<div class="column" style="width:55%;">
+<div class="column" style="width:45%;">
 <p>Adapt the app you created in the last session so users can save and compare scenarios.</p>
 <p>Create two separate pages:</p>
 <ul>
@@ -1729,7 +1729,7 @@
 <p>Use session state to make saved scenarios available on both pages.</p>
 </div><div class="column" style="width:5%;">
 
-</div><div class="column" style="width:40%;">
+</div><div class="column" style="width:50%;">
 <div style="display: flex; justify-content: flex-end;">
 <div class="value-box vb-icon-left bg-blue" style="--vb-width:350px; --vb-min-height:0; --vb-padding:0.4rem 1rem; "><i class="icon fa-solid fa-clock" style="font-size:2em; "></i><div class="vb-content" style=""><div class="details" style="">
 <p>?? minutes + ?? minute break</p>
@@ -1737,12 +1737,12 @@
 </div>
 <div style="font-size: 80%">
 <blockquote>
-<p><strong>Extensions</strong></p>
+<p><strong>Extension</strong>: Let users delete saved scenarios. Consider:</p>
 <ul>
-<li>Add a selector to choose which outcome to compare in the boxplot.</li>
-<li>Let users delete saved scenarios.</li>
-<li>Highlight which settings differ between selected scenarios.</li>
-<li>Let users add a short optional note describing each scenario.</li>
+<li>Using a widget to choose which scenarios to delete.</li>
+<li>Using a callback (<code>on_click</code> or <code>on_change</code>) to do the deletion. Without one, the table above your delete control is drawn first and still shows the deleted scenario. A callback runs before the rerun, so the table uses the updated data.</li>
+<li>Basing the scenario name on a separate counter in session state, not on how many scenarios exist.</li>
+<li>Remove <code>chosen_scenario</code> from session state if that scenario was deleted.</li>
 </ul>
 </blockquote>
 </div>
