@@ -342,6 +342,21 @@ A caption reminds users that these scenarios are saved for the current session o
 
 
 
+## Keeping track of scenarios
+
+Make sure this isn't nested inside the run button!
+
+Buttons in streamlit only return `True` on the re-run straight after they are clicked. If the table sites inside the if-button-clicked logic, it will disappear on the next re-run (e.g., when amending widgets).
+
+<br>
+
+```{.python}
+{{< include code/page_sim/simulation_table.py >}}
+```
+
+
+
+
 ## `st.divider()`
 
 You may've noticed we used a new Streamlit element here - `st.divider()`.
