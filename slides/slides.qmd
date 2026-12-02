@@ -1175,7 +1175,7 @@ We can repeat this to show the nurse costs for each scenario. These are determin
 
 :::: {.columns}
 
-::: {.column width="55%"}
+::: {.column width="45%"}
 
 Adapt the app you created in the last session so users can save and compare scenarios.
 
@@ -1192,7 +1192,7 @@ Use session state to make saved scenarios available on both pages.
 
 :::
 
-::: {.column width="40%"}
+::: {.column width="50%"}
 
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
@@ -1202,12 +1202,12 @@ Use session state to make saved scenarios available on both pages.
 
 ::: {style="font-size: 80%"}
 
-> **Extensions**
-> 
-> * Add a selector to choose which outcome to compare in the boxplot.
-> * Let users delete saved scenarios.
-> * Highlight which settings differ between selected scenarios.
-> * Let users add a short optional note describing each scenario.
+> **Extension**: Let users delete saved scenarios. Consider:
+>
+> * Using a widget to choose which scenarios to delete.
+> * Using a callback (`on_click` or `on_change`) to do the deletion. Without one, the table above your delete control is drawn first and still shows the deleted scenario. A callback runs before the rerun, so the table uses the updated data.
+> * Basing the scenario name on a separate counter in session state, not on how many scenarios exist.
+> * Remove `chosen_scenario` from session state if that scenario was deleted.
 
 :::
 
