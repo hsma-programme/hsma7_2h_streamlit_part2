@@ -2228,7 +2228,6 @@ Streamlit has introduced lots of new features over the last few years. You may f
 
 * Setting `st.set_page_config`.
 * Adding `st.logo()`.
-* Moving navigation menu to top of screen.
 * Adding `config.toml` with a custom theme.
 
 **Remember:** If you add new files, they will also need to be added to `index.html`.
