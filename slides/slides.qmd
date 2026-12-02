@@ -1612,6 +1612,67 @@ To share it with others through a web address, we need to host its files online.
 
 
 
+## When a package won't install
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+<br>
+
+If a package can't be installed, the app will fail to load and the browser console will show an error like:
+
+```
+ValueError: Can't find a pure Python 3 wheel for: 'plotly<7.0.0,>=5.12.0'
+```
+
+<br>
+
+This comes from **micropip**, the tool stlite uses to install packages in the browser.
+
+:::
+
+::: {.column width="50%"}
+
+::: {.fragment}
+
+**What is a wheel?**
+
+A wheel (`.whl`) is a ready-built package file. Unlike a regular computer, the browser can't compile code during installation, so it needs a wheel it can use as it is.
+
+:::
+
+<br>
+
+::: {.fragment}
+
+micropip can install:
+
+* **Pure Python wheels** (`py3-none-any`) - no compiled code, so they work anywhere.
+* **Pyodide-built wheels** - compiled for WebAssembly by the Pyodide team (e.g., numpy, pandas).
+
+:::
+
+:::
+
+::::
+
+
+
+
+## How to fix it
+
+1. **Pin the troublesome package** in `<app-requirements>`, e.g., `plotly==6.3.0`.
+2. **Try an older version** of your main package, in case a newer release added a dependency that doesn't work in the browser.
+3. **Change the order** so pinned dependencies are listed before the package that needs them.
+4. **Change stlite version.** Each release uses a different Pyodide, with different bundled packages.
+5. **Last resort:** install with `micropip.install("package", deps=False)` and list the dependencies yourself.
+
+Test locally with `python -m http.server 8000` before pushing to GitHub Pages, and remember browsers may cache the old version of your app.
+
+
+
+
 # Hosting an stlite app on GitHub Pages
 
 ## GitHub Pages
@@ -2157,7 +2218,7 @@ Streamlit has introduced lots of new features over the last few years. You may f
 
 :::: {.columns}
 
-::: {.column width="55%"}
+::: {.column width="50%"}
 
 <br>
 
@@ -2178,7 +2239,7 @@ Streamlit has introduced lots of new features over the last few years. You may f
 
 :::
 
-::: {.column width="40%"}
+::: {.column width="45%"}
 
 ::: {style="display: flex; justify-content: flex-end;"}
 ::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
@@ -2193,6 +2254,10 @@ Streamlit has introduced lots of new features over the last few years. You may f
 > * Use CSS to customise an element beyond the options available in the theme settings.
 > * Create both a light and a dark theme for your app.
 > * Test your deployed app on a phone or narrow browser window - could you improve the layout?
+
+::: {.callout-tip}
+If you add `vidigi` to `<app-requirements>` and the app fails to load, check the console for a "pure Python wheel" error. Try pinning plotly (e.g., to 6.3.0) and listing it before vidigi
+:::
 
 :::
 
