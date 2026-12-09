@@ -69,7 +69,7 @@ Session 2H: Creating a DES interface with Streamlit - Part 2
 
 
 
-## Reminder: App from the last session
+## Reminder: App from the last session (via cloud)
 
 <iframe
   src="https://hsma-des-multipage.streamlit.app/?embed=true"
@@ -79,7 +79,7 @@ Session 2H: Creating a DES interface with Streamlit - Part 2
 
 
 
-## Reminder: App from the last session
+## Reminder: App from the last session (via stlite)
 
 <a href="https://hsma-programme.github.io/hsma7_2g_streamlit_part1/app/multipage/" target="_blank">View stlite app in new tab</a>
 
@@ -129,7 +129,7 @@ To compare scenarios, we need to:
 
 
 
-## Preview: the app we will create
+## Preview: the app we will create (via cloud)
 
 <iframe
   src="https://hsma-des-scenarios.streamlit.app/?embed=true"
@@ -139,7 +139,7 @@ To compare scenarios, we need to:
 
 
 
-## Preview: the app we will create
+## Preview: the app we will create (via stlite)
 
 <a href="https://hsma-programme.github.io/hsma7_2h_streamlit_part2/app/" target="_blank">View stlite app in new tab</a>
 
@@ -166,7 +166,7 @@ This keeps the interface manageable if we add more inputs, results and compariso
 :::
 
 
-## New dictionary in session state
+## New dictionary in session state {.slide data-menu-title="New dictionary in session state (create dictionary)"}
 
 We first create an empty dictionary in session state, ready to store scenario results.
 
@@ -191,7 +191,7 @@ This is because Streamlit reruns the script when users interact with the app. Wi
 
 
 
-## New dictionary in session state
+## New dictionary in session state {.slide data-menu-title="New dictionary in session state (initialise in app.py)"}
 
 :::: {.columns}
 
@@ -247,7 +247,7 @@ We'll also be creating a new page `results.py` in a moment, which we will want t
 
 
 
-## Run and save the results
+## Run and save the results {.slide data-menu-title="Run and save the results (overview)"}
 
 :::: {.columns}
 
@@ -279,7 +279,7 @@ We'll add new code to:
 ::::
 
 
-## Run and save the results
+## Run and save the results {.slide data-menu-title="Run and save the results (scenarios)"}
 
 :::: {.columns}
 
@@ -308,7 +308,7 @@ We'll add new code to:
 
 
 
-## Run and save the results
+## Run and save the results {.slide data-menu-title="Run and save the results (chosen_scenario)"}
 
 We then set `chosen_scenario` to this scenario, making it the default selection when the user opens the results page.
 
@@ -342,7 +342,7 @@ A caption reminds users that these scenarios are saved for the current session o
 
 
 
-## Keeping track of scenarios
+## Keeping track of scenarios {.slide data-menu-title="Keeping track of scenarios - don't nest it in run"}
 
 Make sure this isn't nested inside the run button!
 
@@ -421,7 +421,7 @@ However, we'll need to make some changes so it can work...
 
 
 
-## Required changes
+## Required changes {.slide data-menu-title="Step 1: import packages"}
 
 :::: {.columns}
 
@@ -448,7 +448,7 @@ Import `pandas`, `plotly.express` and `streamlit` for this page.
 
 
 
-## Required changes
+## Required changes {.slide data-menu-title="Step 2: retrieve chosen scenario"}
 
 :::: {.columns}
 
@@ -479,7 +479,7 @@ Use `chosen_scenario` to look up the saved scenario in `scenarios` and store it 
 
 
 
-## Required changes
+## Required changes {.slide data-menu-title="Step 3: display saved results"}
 
 :::: {.columns}
 
@@ -506,7 +506,7 @@ Read the summary statistics and cost from `results`, rather than directly from t
 
 
 
-## Required changes
+## Required changes {.slide data-menu-title="Step 4: use saved data"}
 
 :::: {.columns}
 
@@ -555,7 +555,7 @@ We'll add:
 
 
 
-## Choose a scenario
+## Choose a scenario {.slide data-menu-title="Choose scenario (code overview)"}
 
 :::: {.columns}
 
@@ -578,7 +578,7 @@ Let's work through the code to do that...
 
 
 
-## Choose a scenario
+## Choose a scenario {.slide data-menu-title="Step 1: use st.container"}
 
 :::: {.columns}
 
@@ -605,7 +605,7 @@ This keeps the scenario selection area visually separate from the results.
 
 
 
-## Choose a scenario
+## Choose a scenario {.slide data-menu-title="Step 2: select a scenario"}
 
 :::: {.columns}
 
@@ -633,7 +633,7 @@ Using `key="chosen_scenario"` means the selection is saved as and overwrites the
 
 
 
-## Choose a scenario
+## Choose a scenario {.slide data-menu-title="Step 3: create settings dataframe"}
 
 :::: {.columns}
 
@@ -660,7 +660,7 @@ Extract the settings dictionary for each saved scenario and combined them into a
 
 
 
-## Choose a scenario
+## Choose a scenario {.slide data-menu-title="Step 4: display settings dataframe"}
 
 :::: {.columns}
 
@@ -702,7 +702,7 @@ It checks each row's scenario name against `chosen_scenarios`. Matching rows get
 
 
 
-## No scenarios to view
+## No scenarios to view {.slide data-menu-title="No scenarios to view (screenshot)"}
 
 Users might open the results page before running a scenario.
 
@@ -713,7 +713,7 @@ We'll show a message explaining that there are no saved results yet and directin
 
 
 
-## No scenarios to view
+## No scenarios to view {.slide data-menu-title="No scenarios to view (code)"}
 
 :::: {.columns}
 
@@ -744,7 +744,7 @@ This avoids trying to display results when none are available.
 
 
 
-## Creating tabs
+## Creating tabs {.slide data-menu-title="Creating tabs (screenshot)"}
 
 :::: {.columns}
 
@@ -774,7 +774,7 @@ We'll use `st.tabs` to organise these two tasks within the results page:
 
 
 
-## Creating tabs
+## Creating tabs {.slide data-menu-title="Creating tabs (code)"}
 
 :::: {.columns}
 
@@ -829,7 +829,7 @@ If fewer than two scenario are run or selected, we'll show a messages asking the
 
 
 
-## Choosing scenarios to compare
+## Choosing scenarios to compare {.slide data-menu-title="Choosing scenarios to compare (code)"}
 
 :::: {.columns}
 
@@ -852,7 +852,7 @@ Let's work through the code to do that...
 
 
 
-## Choosing scenarios to compare
+## Choosing scenarios to compare {.slide data-menu-title="Step 1: use tab_compare and add warning"}
 
 :::: {.columns}
 
@@ -879,7 +879,7 @@ If `scenarios` in session state only has zero or one saved scenarios, a message 
 
 
 
-## Choosing scenarios to compare
+## Choosing scenarios to compare {.slide data-menu-title="Step 2: multiselect"}
 
 :::: {.columns}
 
@@ -908,7 +908,7 @@ This is similar to `selectbox`, but allows users to choose multiple options at o
 
 
 
-## Choosing scenarios to compare
+## Choosing scenarios to compare {.slide data-menu-title="Step 3: show saved scenarios"}
 
 :::: {.columns}
 
@@ -935,7 +935,7 @@ Like before, we can show the saved scenarios and highlighted those selected usin
 
 
 
-## Choosing scenarios to compare
+## Choosing scenarios to compare {.slide data-menu-title="Step 4: check chosen scenarios"}
 
 :::: {.columns}
 
@@ -987,7 +987,7 @@ They make it easy to see both the average results and the spread of results acro
 
 
 
-## Boxplot
+## Boxplot {.slide data-menu-title="Step 1: introduce figure"}
 
 :::: {.columns}
 
@@ -1014,7 +1014,7 @@ We'll start by using `st.subheader()` and `st.write()` to introduce the figure a
 
 
 
-## Boxplot
+## Boxplot {.slide data-menu-title="Step 2: create single results dataframe"}
 
 :::: {.columns}
 
@@ -1043,7 +1043,7 @@ We also add a `Scenario` column to identify which scenario each row belongs to.
 
 
 
-## Boxplot
+## Boxplot {.slide data-menu-title="Step 3: create boxplot"}
 
 :::: {.columns}
 
@@ -1084,7 +1084,7 @@ We could also use tables to compare results.
 
 
 
-## Comparison table
+## Comparison table {.slide data-menu-title="Step 1: make summary table"}
 
 :::: {.columns}
 
@@ -1111,7 +1111,7 @@ Here, we are creating a table with the descriptive statistics from each scenario
 
 
 
-## Comparison table
+## Comparison table {.slide data-menu-title="Step 2: display summary table"}
 
 :::: {.columns}
 
@@ -1140,7 +1140,7 @@ We then display it using `st.dataframe()`, with `style.format()` to round the nu
 
 
 
-## Comparison table
+## Comparison table {.slide data-menu-title="Step 3: repeat for costs"}
 
 :::: {.columns}
 
@@ -1356,7 +1356,7 @@ stlite uses this environment to run your Streamlit app on the user's device.
 
 
 
-## Running a Streamlit app with stlite
+## Running a Streamlit app with stlite {.slide data-menu-title="Running a Streamlit app with stlite (overview)"}
 
 :::: {.columns}
 
@@ -1385,7 +1385,7 @@ Let's work through the `index.html` used to deploy the scenario app.
 
 
 
-## Running a Streamlit app with stlite
+## Running a Streamlit app with stlite {.slide data-menu-title="Running a Streamlit app with stlite (head, body, closing tags)"}
 
 :::: {.columns}
 
@@ -1415,7 +1415,7 @@ The closing tags at the end mark where the app, page body and HTML document fini
 
 
 
-## Running a Streamlit app with stlite
+## Running a Streamlit app with stlite {.slide data-menu-title="Running a Streamlit app with stlite (stlite version)"}
 
 :::: {.columns}
 
@@ -1442,7 +1442,7 @@ stlite recommend pinning to a version as they say their API may change without b
 
 
 
-## Running a Streamlit app with stlite
+## Running a Streamlit app with stlite {.slide data-menu-title="Running a Streamlit app with stlite (title)"}
 
 :::: {.columns}
 
@@ -1473,7 +1473,7 @@ The app replaces this once it loads, so it only appears briefly.
 
 
 
-## Running a Streamlit app with stlite
+## Running a Streamlit app with stlite {.slide data-menu-title="Running a Streamlit app with stlite (streamlit-app and app-file)"}
 
 :::: {.columns}
 
@@ -1500,7 +1500,7 @@ The app replaces this once it loads, so it only appears briefly.
 
 
 
-## Running a Streamlit app with stlite
+## Running a Streamlit app with stlite {.slide data-menu-title="Running a Streamlit app with stlite (app-requirements)"}
 
 :::: {.columns}
 
@@ -1704,7 +1704,7 @@ It is **easy** to set up because it integrates directly with your GitHub reposit
 
 
 
-## Enabling GitHub Pages
+## Enabling GitHub Pages {.slide data-menu-title="Enabling GitHub Pages (settings)"}
 
 :::: {.columns}
 
@@ -1731,7 +1731,7 @@ From your GitHub repository, click on "Settings" and then in the sidebar click o
 
 
 
-## Enabling GitHub Pages
+## Enabling GitHub Pages {.slide data-menu-title="Enabling GitHub Pages (deploy from main)"}
 
 Under Source, select `Deploy from a branch` (if not already selected).
 
@@ -1764,7 +1764,7 @@ You can also add it to the "About" panel by clicking the "⚙" symbol in the rig
 
 
 
-## File locations
+## File locations {.slide data-menu-title="File locations (root)"}
 
 These instructions assume your app files are in the repository root (the top-level folder).
 
@@ -1787,7 +1787,7 @@ your-repository/
 
 
 
-## File locations
+## File locations {.slide data-menu-title="File locations (subfolders)"}
 
 You can also organise your app files into subfolders.
 
@@ -1811,7 +1811,7 @@ your-repository/
 
 
 
-## File locations
+## File locations {.slide data-menu-title="File locations (subfolder options)"}
 
 If you move `index.html` into a subfolder too, you have a few options:
 
@@ -1859,7 +1859,7 @@ It usually means someone else has already dealt with (most of) the messy stuff a
 
 
 
-## All aboard the Enterprise
+## All aboard the Enterprise {.slide data-menu-title="Posit Connect"}
 
 :::: {.columns}
 
@@ -1931,7 +1931,7 @@ We're going to touch on a few of the options available...
 
 
 
-## `st.set_page_config`
+## `st.set_page_config` {.slide data-menu-title="st.set_page_config (page_title & page_icon)"}
 
 This function configures the page's appearance. Set defaults in `app.py`, then override them on individual pages if needed. Key parameters include...
 
@@ -1960,7 +1960,7 @@ This function configures the page's appearance. Set defaults in `app.py`, then o
 
 
 
-## `st.set_page_config`
+## `st.set_page_config` {.slide data-menu-title="st.set_page_config (layout centered)"}
 
 `layout` decides whether the app constrains content to a centered column (default) or if it uses the available page width.
 
@@ -1987,7 +1987,7 @@ This is what an app looks like with `layout="centered"`.
 
 
 
-## `st.set_page_config`
+## `st.set_page_config` {.slide data-menu-title="st.set_page_config (layout wide)"}
 
 `layout` decides whether the app constrains content to a centered column (default) or if it uses the available page width.
 
