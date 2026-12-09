@@ -7,18 +7,18 @@
     "text": "Module 2 ‘I want to fix my delays, and see what works before I try it’\nSession 2H: Creating a DES interface with Streamlit - Part 2\nSammi Rosser - Presenter\nAmy Heather - Session content creator\nAnd they all lived APPily every after"
   },
   {
-    "objectID": "slides/index.html#reminder-app-from-the-last-session",
-    "href": "slides/index.html#reminder-app-from-the-last-session",
+    "objectID": "slides/index.html#reminder-app-from-the-last-session-via-cloud",
+    "href": "slides/index.html#reminder-app-from-the-last-session-via-cloud",
     "title": "",
-    "section": "Reminder: App from the last session",
-    "text": "Reminder: App from the last session"
+    "section": "Reminder: App from the last session (via cloud)",
+    "text": "Reminder: App from the last session (via cloud)"
   },
   {
-    "objectID": "slides/index.html#reminder-app-from-the-last-session-1",
-    "href": "slides/index.html#reminder-app-from-the-last-session-1",
+    "objectID": "slides/index.html#reminder-app-from-the-last-session-via-stlite",
+    "href": "slides/index.html#reminder-app-from-the-last-session-via-stlite",
     "title": "",
-    "section": "Reminder: App from the last session",
-    "text": "Reminder: App from the last session\nView stlite app in new tab"
+    "section": "Reminder: App from the last session (via stlite)",
+    "text": "Reminder: App from the last session (via stlite)\nView stlite app in new tab"
   },
   {
     "objectID": "slides/index.html#adding-scenarios-to-our-app",
@@ -28,18 +28,18 @@
     "text": "Adding scenarios to our app\n\n\n\nA common use for a DES app is to compare scenarios with different inputs.\nOur current app shows results for one run at a time. Changing the inputs and running again replaces the previous results.\n\n\n\n\n\n\nTo compare scenarios, we need to:\n\nSave each run’s inputs and results.\nAllow users to view and compare saved scenarios."
   },
   {
-    "objectID": "slides/index.html#preview-the-app-we-will-create",
-    "href": "slides/index.html#preview-the-app-we-will-create",
+    "objectID": "slides/index.html#preview-the-app-we-will-create-via-cloud",
+    "href": "slides/index.html#preview-the-app-we-will-create-via-cloud",
     "title": "",
-    "section": "Preview: the app we will create",
-    "text": "Preview: the app we will create"
+    "section": "Preview: the app we will create (via cloud)",
+    "text": "Preview: the app we will create (via cloud)"
   },
   {
-    "objectID": "slides/index.html#preview-the-app-we-will-create-1",
-    "href": "slides/index.html#preview-the-app-we-will-create-1",
+    "objectID": "slides/index.html#preview-the-app-we-will-create-via-stlite",
+    "href": "slides/index.html#preview-the-app-we-will-create-via-stlite",
     "title": "",
-    "section": "Preview: the app we will create",
-    "text": "Preview: the app we will create\nView stlite app in new tab"
+    "section": "Preview: the app we will create (via stlite)",
+    "text": "Preview: the app we will create (via stlite)\nView stlite app in new tab"
   },
   {
     "objectID": "slides/index.html#two-pages-run-scenarios-and-explore-results",

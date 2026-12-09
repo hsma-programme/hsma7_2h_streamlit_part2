@@ -238,13 +238,13 @@
 </iframe>
 </div></div>
 </section>
-<section id="reminder-app-from-the-last-session" class="slide level2">
-<h2>Reminder: App from the last session</h2>
+<section id="reminder-app-from-the-last-session-via-cloud" class="slide level2">
+<h2>Reminder: App from the last session (via cloud)</h2>
 <iframe src="https://hsma-des-multipage.streamlit.app/?embed=true" style="width: 100%; flex: 1; min-height: 0; border: 0;">
 </iframe>
 </section>
-<section id="reminder-app-from-the-last-session-1" class="slide level2">
-<h2>Reminder: App from the last session</h2>
+<section id="reminder-app-from-the-last-session-via-stlite" class="slide level2">
+<h2>Reminder: App from the last session (via stlite)</h2>
 <p><a href="https://hsma-programme.github.io/hsma7_2g_streamlit_part1/app/multipage/" target="_blank">View stlite app in new tab</a></p>
 </section>
 <section>
@@ -272,13 +272,13 @@
 </ol>
 </div>
 </section>
-<section id="preview-the-app-we-will-create" class="slide level2">
-<h2>Preview: the app we will create</h2>
+<section id="preview-the-app-we-will-create-via-cloud" class="slide level2">
+<h2>Preview: the app we will create (via cloud)</h2>
 <iframe src="https://hsma-des-scenarios.streamlit.app/?embed=true" style="width: 100%; flex: 1; min-height: 0; border: 0;">
 </iframe>
 </section>
-<section id="preview-the-app-we-will-create-1" class="slide level2">
-<h2>Preview: the app we will create</h2>
+<section id="preview-the-app-we-will-create-via-stlite" class="slide level2">
+<h2>Preview: the app we will create (via stlite)</h2>
 <p><a href="https://hsma-programme.github.io/hsma7_2h_streamlit_part2/app/" target="_blank">View stlite app in new tab</a></p>
 </section>
 <section id="two-pages-run-scenarios-and-explore-results" class="slide level2">
@@ -295,7 +295,7 @@
 <p>This keeps the interface manageable if we add more inputs, results and comparison features.</p>
 </div>
 </section>
-<section id="new-dictionary-in-session-state" class="slide level2">
+<section id="new-dictionary-in-session-state" class="slide level2" data-menu-title="New dictionary in session state (create dictionary)">
 <h2>New dictionary in session state</h2>
 <p>We first create an empty dictionary in session state, ready to store scenario results.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a>st.session_state.scenarios <span class="op">=</span> {}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -307,7 +307,7 @@
 <span id="cb2-2"><a aria-label="2"></a>    st.session_state.scenarios <span class="op">=</span> {}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="new-dictionary-in-session-state-1" class="slide level2">
+<section id="new-dictionary-in-session-state-1" class="slide level2" data-menu-title="New dictionary in session state (initialise in app.py)">
 <h2>New dictionary in session state</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -362,7 +362,7 @@
 <span id="cb4-17"><a aria-label="17"></a>pg.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="run-and-save-the-results" class="slide level2">
+<section id="run-and-save-the-results" class="slide level2" data-menu-title="Run and save the results (overview)">
 <h2>Run and save the results</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -507,7 +507,7 @@
 <span id="cb5-130"><a aria-label="130"></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="run-and-save-the-results-1" class="slide level2">
+<section id="run-and-save-the-results-1" class="slide level2" data-menu-title="Run and save the results (scenarios)">
 <h2>Run and save the results</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -540,7 +540,7 @@
 <span id="cb6-22"><a aria-label="22"></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="run-and-save-the-results-2" class="slide level2">
+<section id="run-and-save-the-results-2" class="slide level2" data-menu-title="Run and save the results (chosen_scenario)">
 <h2>Run and save the results</h2>
 <p>We then set <code>chosen_scenario</code> to this scenario, making it the default selection when the user opens the results page.</p>
 <p>We also show a success message to confirm that the scenario has run and its results have been saved.</p>
@@ -569,7 +569,7 @@
 <span id="cb8-8"><a aria-label="8"></a>    )</span>
 <span id="cb8-9"><a aria-label="9"></a>    st.caption(<span class="st">"Scenarios are saved for the current session only."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="keeping-track-of-scenarios-1" class="slide level2">
+<section id="keeping-track-of-scenarios-1" class="slide level2" data-menu-title="Keeping track of scenarios - don't nest it in run">
 <h2>Keeping track of scenarios</h2>
 <p>Make sure this isn’t nested inside the run button!</p>
 <p>Buttons in streamlit only return <code>True</code> on the re-run straight after they are clicked. If the table sites inside the if-button-clicked logic, it will disappear on the next re-run (e.g., when amending widgets).</p>
@@ -672,7 +672,7 @@
 <span id="cb12-49"><a aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="required-changes" class="slide level2">
+<section id="required-changes" class="slide level2" data-menu-title="Step 1: import packages">
 <h2>Required changes</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -737,7 +737,7 @@
 <span id="cb13-55"><a aria-label="55"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="required-changes-1" class="slide level2">
+<section id="required-changes-1" class="slide level2" data-menu-title="Step 2: retrieve chosen scenario">
 <h2>Required changes</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -804,7 +804,7 @@
 <span id="cb14-55"><a aria-label="55"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="required-changes-2" class="slide level2">
+<section id="required-changes-2" class="slide level2" data-menu-title="Step 3: display saved results">
 <h2>Required changes</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -869,7 +869,7 @@
 <span id="cb15-55"><a aria-label="55"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="required-changes-3" class="slide level2">
+<section id="required-changes-3" class="slide level2" data-menu-title="Step 4: use saved data">
 <h2>Required changes</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -948,7 +948,7 @@
 <p><img data-src="images/single_choose_scenario.png"></p>
 </div></div>
 </section>
-<section id="choose-a-scenario-1" class="slide level2">
+<section id="choose-a-scenario-1" class="slide level2" data-menu-title="Choose scenario (code overview)">
 <h2>Choose a scenario</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -980,7 +980,7 @@
 <span id="cb17-24"><a aria-label="24"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choose-a-scenario-2" class="slide level2">
+<section id="choose-a-scenario-2" class="slide level2" data-menu-title="Step 1: use st.container">
 <h2>Choose a scenario</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1014,7 +1014,7 @@
 <span id="cb18-24"><a aria-label="24"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choose-a-scenario-3" class="slide level2">
+<section id="choose-a-scenario-3" class="slide level2" data-menu-title="Step 2: select a scenario">
 <h2>Choose a scenario</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1049,7 +1049,7 @@
 <span id="cb19-24"><a aria-label="24"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choose-a-scenario-4" class="slide level2">
+<section id="choose-a-scenario-4" class="slide level2" data-menu-title="Step 3: create settings dataframe">
 <h2>Choose a scenario</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1083,7 +1083,7 @@
 <span id="cb20-24"><a aria-label="24"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choose-a-scenario-5" class="slide level2">
+<section id="choose-a-scenario-5" class="slide level2" data-menu-title="Step 4: display settings dataframe">
 <h2>Choose a scenario</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1134,13 +1134,13 @@
 <span id="cb22-10"><a aria-label="10"></a></span>
 <span id="cb22-11"><a aria-label="11"></a>    <span class="cf">return</span> settings.style.<span class="bu">apply</span>(highlight, axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">format</span>(precision<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="no-scenarios-to-view" class="slide level2">
+<section id="no-scenarios-to-view" class="slide level2" data-menu-title="No scenarios to view (screenshot)">
 <h2>No scenarios to view</h2>
 <p>Users might open the results page before running a scenario.</p>
 <p>We’ll show a message explaining that there are no saved results yet and directing them to run a scenario first.</p>
 <p><img data-src="images/no_scenarios.png"></p>
 </section>
-<section id="no-scenarios-to-view-1" class="slide level2">
+<section id="no-scenarios-to-view-1" class="slide level2" data-menu-title="No scenarios to view (code)">
 <h2>No scenarios to view</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1165,7 +1165,7 @@
 <p><br></p>
 <p>This avoids trying to display results when none are available.</p>
 </section>
-<section id="creating-tabs" class="slide level2">
+<section id="creating-tabs" class="slide level2" data-menu-title="Creating tabs (screenshot)">
 <h2>Creating tabs</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1181,7 +1181,7 @@
 <p><img data-src="images/tabs.png"></p>
 </div></div>
 </section>
-<section id="creating-tabs-1" class="slide level2">
+<section id="creating-tabs-1" class="slide level2" data-menu-title="Creating tabs (code)">
 <h2>Creating tabs</h2>
 <div class="columns">
 <div class="column" style="width:40%;">
@@ -1227,7 +1227,7 @@
 <p><img data-src="images/compare_choose_scenario.png"></p>
 </div></div>
 </section>
-<section id="choosing-scenarios-to-compare-1" class="slide level2">
+<section id="choosing-scenarios-to-compare-1" class="slide level2" data-menu-title="Choosing scenarios to compare (code)">
 <h2>Choosing scenarios to compare</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1259,7 +1259,7 @@
 <span id="cb25-24"><a aria-label="24"></a>            <span class="co"># Results - will write next</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choosing-scenarios-to-compare-2" class="slide level2">
+<section id="choosing-scenarios-to-compare-2" class="slide level2" data-menu-title="Step 1: use tab_compare and add warning">
 <h2>Choosing scenarios to compare</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1293,7 +1293,7 @@
 <span id="cb26-24"><a aria-label="24"></a>            <span class="co"># Results - will write next</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choosing-scenarios-to-compare-3" class="slide level2">
+<section id="choosing-scenarios-to-compare-3" class="slide level2" data-menu-title="Step 2: multiselect">
 <h2>Choosing scenarios to compare</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1328,7 +1328,7 @@
 <span id="cb27-24"><a aria-label="24"></a>            <span class="co"># Results - will write next</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choosing-scenarios-to-compare-4" class="slide level2">
+<section id="choosing-scenarios-to-compare-4" class="slide level2" data-menu-title="Step 3: show saved scenarios">
 <h2>Choosing scenarios to compare</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1362,7 +1362,7 @@
 <span id="cb28-24"><a aria-label="24"></a>            <span class="co"># Results - will write next</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="choosing-scenarios-to-compare-5" class="slide level2">
+<section id="choosing-scenarios-to-compare-5" class="slide level2" data-menu-title="Step 4: check chosen scenarios">
 <h2>Choosing scenarios to compare</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1407,7 +1407,7 @@
 <p><img data-src="images/boxplot.png"></p>
 </div></div>
 </section>
-<section id="boxplot-1" class="slide level2">
+<section id="boxplot-1" class="slide level2" data-menu-title="Step 1: introduce figure">
 <h2>Boxplot</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1452,7 +1452,7 @@
 <span id="cb30-35"><a aria-label="35"></a>st.plotly_chart(fig)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="boxplot-2" class="slide level2">
+<section id="boxplot-2" class="slide level2" data-menu-title="Step 2: create single results dataframe">
 <h2>Boxplot</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1498,7 +1498,7 @@
 <span id="cb31-35"><a aria-label="35"></a>st.plotly_chart(fig)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="boxplot-3" class="slide level2">
+<section id="boxplot-3" class="slide level2" data-menu-title="Step 3: create boxplot">
 <h2>Boxplot</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1554,7 +1554,7 @@
 <p>We could also use tables to compare results.</p>
 <p><img data-src="images/table.png" height="450"></p>
 </section>
-<section id="comparison-table-1" class="slide level2">
+<section id="comparison-table-1" class="slide level2" data-menu-title="Step 1: make summary table">
 <h2>Comparison table</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1606,7 +1606,7 @@
 <span id="cb33-42"><a aria-label="42"></a>st.dataframe(costs, hide_index<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="comparison-table-2" class="slide level2">
+<section id="comparison-table-2" class="slide level2" data-menu-title="Step 2: display summary table">
 <h2>Comparison table</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1659,7 +1659,7 @@
 <span id="cb34-42"><a aria-label="42"></a>st.dataframe(costs, hide_index<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="comparison-table-3" class="slide level2">
+<section id="comparison-table-3" class="slide level2" data-menu-title="Step 3: repeat for costs">
 <h2>Comparison table</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1819,7 +1819,7 @@
 </ul>
 </div></div>
 </section>
-<section id="running-a-streamlit-app-with-stlite" class="slide level2">
+<section id="running-a-streamlit-app-with-stlite" class="slide level2" data-menu-title="Running a Streamlit app with stlite (overview)">
 <h2>Running a Streamlit app with stlite</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1858,7 +1858,7 @@
 <span id="cb36-28"><a aria-label="28"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="running-a-streamlit-app-with-stlite-1" class="slide level2">
+<section id="running-a-streamlit-app-with-stlite-1" class="slide level2" data-menu-title="Running a Streamlit app with stlite (head, body, closing tags)">
 <h2>Running a Streamlit app with stlite</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1900,7 +1900,7 @@
 <span id="cb37-28"><a aria-label="28"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="running-a-streamlit-app-with-stlite-2" class="slide level2">
+<section id="running-a-streamlit-app-with-stlite-2" class="slide level2" data-menu-title="Running a Streamlit app with stlite (stlite version)">
 <h2>Running a Streamlit app with stlite</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1938,7 +1938,7 @@
 <span id="cb38-28"><a aria-label="28"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="running-a-streamlit-app-with-stlite-3" class="slide level2">
+<section id="running-a-streamlit-app-with-stlite-3" class="slide level2" data-menu-title="Running a Streamlit app with stlite (title)">
 <h2>Running a Streamlit app with stlite</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -1978,7 +1978,7 @@
 <span id="cb39-28"><a aria-label="28"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="running-a-streamlit-app-with-stlite-4" class="slide level2">
+<section id="running-a-streamlit-app-with-stlite-4" class="slide level2" data-menu-title="Running a Streamlit app with stlite (streamlit-app and app-file)">
 <h2>Running a Streamlit app with stlite</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -2016,7 +2016,7 @@
 <span id="cb40-28"><a aria-label="28"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </section>
-<section id="running-a-streamlit-app-with-stlite-5" class="slide level2">
+<section id="running-a-streamlit-app-with-stlite-5" class="slide level2" data-menu-title="Running a Streamlit app with stlite (app-requirements)">
 <h2>Running a Streamlit app with stlite</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -2150,7 +2150,7 @@
 <p><img data-src="images/githubpages.png"></p>
 </div></div>
 </section>
-<section id="enabling-github-pages" class="slide level2">
+<section id="enabling-github-pages" class="slide level2" data-menu-title="Enabling GitHub Pages (settings)">
 <h2>Enabling GitHub Pages</h2>
 <div class="columns">
 <div class="column" style="width:70%;">
@@ -2162,7 +2162,7 @@
 <p><img data-src="images/pages_pages.png"></p>
 </div></div>
 </section>
-<section id="enabling-github-pages-1" class="slide level2">
+<section id="enabling-github-pages-1" class="slide level2" data-menu-title="Enabling GitHub Pages (deploy from main)">
 <h2>Enabling GitHub Pages</h2>
 <p>Under Source, select <code>Deploy from a branch</code> (if not already selected).</p>
 <p>Then select <code>main</code> and <code>/ (root)</code> and click <code>Save</code>.</p>
@@ -2180,7 +2180,7 @@
 <p>You can also add it to the “About” panel by clicking the “⚙” symbol in the right sidebar, then clicking “Use your GitHub Pages website” and then “Save changes”.</p>
 <p><img data-src="images/pages_about.png" height="350"></p>
 </section>
-<section id="file-locations" class="slide level2">
+<section id="file-locations" class="slide level2" data-menu-title="File locations (root)">
 <h2>File locations</h2>
 <p>These instructions assume your app files are in the repository root (the top-level folder).</p>
 <p>This is why we selected <code>/ (root)</code> when setting up GitHub Pages.</p>
@@ -2195,7 +2195,7 @@
 <span id="cb45-8"><a aria-label="8"></a>└── images/</span>
 <span id="cb45-9"><a aria-label="9"></a>    └── logo.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="file-locations-1" class="slide level2">
+<section id="file-locations-1" class="slide level2" data-menu-title="File locations (subfolders)">
 <h2>File locations</h2>
 <p>You can also organise your app files into subfolders.</p>
 <p>If <code>index.html</code> stays in the root, the GitHub Pages settings stay the same. Just update the paths in <code>index.html</code> to match your file locations.</p>
@@ -2211,7 +2211,7 @@
 <span id="cb46-9"><a aria-label="9"></a>    └── images/</span>
 <span id="cb46-10"><a aria-label="10"></a>        └── logo.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="file-locations-2" class="slide level2">
+<section id="file-locations-2" class="slide level2" data-menu-title="File locations (subfolder options)">
 <h2>File locations</h2>
 <p>If you move <code>index.html</code> into a subfolder too, you have a few options:</p>
 <div style="margin-top: 1em; margin-bottom: 1em;">
@@ -2261,7 +2261,7 @@
 <p>These services massively simplify the deployment and hosting of Streamlit apps, along with a series of bells and whistles like permission management/user authentication support.</p>
 <p>It usually means someone else has already dealt with (most of) the messy stuff around secure sharing of data.</p>
 </section>
-<section id="all-aboard-the-enterprise-1" class="slide level2">
+<section id="all-aboard-the-enterprise-1" class="slide level2" data-menu-title="Posit Connect">
 <h2>All aboard the Enterprise</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -2299,7 +2299,7 @@
 <p>We’re going to touch on a few of the options available…</p>
 <p><img data-src="gif/makeover.gif"></p>
 </section>
-<section id="st.set_page_config" class="slide level2">
+<section id="st.set_page_config" class="slide level2" data-menu-title="st.set_page_config (page_title &amp; page_icon)">
 <h2><code>st.set_page_config</code></h2>
 <p>This function configures the page’s appearance. Set defaults in <code>app.py</code>, then override them on individual pages if needed. Key parameters include…</p>
 <p><code>page_title</code>: The title shown in the browser tab.</p>
@@ -2316,7 +2316,7 @@
 <p><img data-src="images/set_page_config_tab.png"></p>
 </div></div>
 </section>
-<section id="st.set_page_config-1" class="slide level2">
+<section id="st.set_page_config-1" class="slide level2" data-menu-title="st.set_page_config (layout centered)">
 <h2><code>st.set_page_config</code></h2>
 <p><code>layout</code> decides whether the app constrains content to a centered column (default) or if it uses the available page width.</p>
 <p>This is what an app looks like with <code>layout="centered"</code>.</p>
@@ -2336,7 +2336,7 @@
 <p><img data-src="images/layout_centered.png"></p>
 </div></div>
 </section>
-<section id="st.set_page_config-2" class="slide level2">
+<section id="st.set_page_config-2" class="slide level2" data-menu-title="st.set_page_config (layout wide)">
 <h2><code>st.set_page_config</code></h2>
 <p><code>layout</code> decides whether the app constrains content to a centered column (default) or if it uses the available page width.</p>
 <p>This is what an app looks like with <code>layout="wide"</code>.</p>
