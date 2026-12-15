@@ -1,3 +1,7 @@
+# This is a simplified version of the hsma des environment
+# It just contains packages needed by this example app
+# It is used when the app is deployed on Streamlit Community Cloud
+
 simpy==4.1.2
 numpy==2.5.3
 pandas==3.0.6
